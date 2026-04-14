@@ -1,0 +1,74 @@
+[
+  {
+    "name": "pratik",
+    "height_cm": 177.0,
+    "weight_kg": 84.0,
+    "bmi": 26.81,
+    "category": "Overweight",
+    "date": "2026-04-13 16:01:11"
+  },
+  {
+    "name": "kjh",
+    "height_cm": 176.0,
+    "weight_kg": 84.0,
+    "bmi": 27.12,
+    "category": "Overweight",
+    "date": "2026-04-13 16:09:38"
+  },
+  {
+    "name": "kjh",
+    "height_cm": 176.0,
+    "weight_kg": 84.0,
+    "bmi": 27.12,
+    "category": "Overweight",
+    "date": "2026-04-13 16:12:25"
+  },
+  {
+    "name": "kjh",
+    "height_cm": 176.0,
+    "weight_kg": 55.0,
+    "bmi": 17.76,
+    "category": "Underweight",
+    "date": "2026-04-13 16:12:32"
+  },
+  {
+    "name": "kjh",
+    "height_cm": 176.0,
+    "weight_kg": 76.0,
+    "bmi": 24.54,
+    "category": "Normal",
+    "date": "2026-04-13 16:12:39"
+  },
+  {
+    "name": "kjh",
+    "height_cm": 176.0,
+    "weight_kg": 76.0,
+    "bmi": 24.54,
+    "category": "Normal",
+    "date": "2026-04-13 16:14:40"
+  },
+  {
+    "name": "kjh",
+    "height_cm": 176.0,
+    "weight_kg": 76.0,
+    "bmi": 24.54,
+    "category": "Normal",
+    "date": "2026-04-13 16:14:44"
+  },
+  {
+    "name": "raj",
+    "height_cm": 187.0,
+    "weight_kg": 67.0,
+    "bmi": 19.16,
+    "category": "Normal",
+    "date": "2026-04-13 16:15:51"
+  },
+  {
+    "name": "pratik",
+    "height_cm": 167.0,
+    "weight_kg": 67.0,
+    "bmi": 24.02,
+    "category": "Normal",
+    "date": "2026-04-13 18:48:45"
+  }
+]

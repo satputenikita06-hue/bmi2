@@ -1,0 +1,281 @@
+#:import dp kivy.metrics.dp
+
+<InputScreen>:
+    name: "input"
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(14)
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "BMI Calculator"
+            size_hint_y: None
+            height: dp(48)
+            font_size: "28sp"
+            bold: True
+            color: 0.1, 0.18, 0.34, 1
+
+        Label:
+            text: "Enter your details"
+            size_hint_y: None
+            height: dp(28)
+            font_size: "16sp"
+            color: 0.2, 0.2, 0.2, 1
+
+        BoxLayout:
+            orientation: "vertical"
+            spacing: dp(8)
+            size_hint_y: None
+            height: self.minimum_height
+
+            Label:
+                text: "Name"
+                size_hint_y: None
+                height: dp(22)
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+                color: 0.15, 0.15, 0.15, 1
+
+            TextInput:
+                id: name_input
+                multiline: False
+                hint_text: "Enter full name"
+                size_hint_y: None
+                height: dp(44)
+
+            Label:
+                text: "Height (cm)"
+                size_hint_y: None
+                height: dp(22)
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+                color: 0.15, 0.15, 0.15, 1
+
+            TextInput:
+                id: height_input
+                multiline: False
+                input_filter: "float"
+                hint_text: "50 to 250"
+                size_hint_y: None
+                height: dp(44)
+
+            Label:
+                text: "Weight (kg)"
+                size_hint_y: None
+                height: dp(22)
+                halign: "left"
+                valign: "middle"
+                text_size: self.size
+                color: 0.15, 0.15, 0.15, 1
+
+            TextInput:
+                id: weight_input
+                multiline: False
+                input_filter: "float"
+                hint_text: "20 to 300"
+                size_hint_y: None
+                height: dp(44)
+
+            Button:
+                text: "Calculate BMI"
+                size_hint_y: None
+                height: dp(48)
+                background_color: 0.12, 0.46, 0.9, 1
+                on_release: root.on_calculate()
+
+        Widget:
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(10)
+
+            Button:
+                text: "History"
+                on_release: app.root.current = "history"
+
+            Button:
+                text: "Graph"
+                on_release: app.root.current = "graph"
+
+
+<ResultScreen>:
+    name: "result"
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(12)
+        padding: dp(14)
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "BMI Result"
+            size_hint_y: None
+            height: dp(48)
+            font_size: "26sp"
+            bold: True
+            color: 0.1, 0.18, 0.34, 1
+
+        BoxLayout:
+            orientation: "vertical"
+            spacing: dp(10)
+            padding: dp(14)
+            size_hint_y: None
+            height: dp(200)
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [12,]
+
+            Label:
+                id: bmi_value_label
+                text: "BMI Value: --"
+                font_size: "22sp"
+                bold: True
+                color: 0.1, 0.1, 0.1, 1
+
+            Label:
+                id: category_label
+                text: "Category: --"
+                font_size: "20sp"
+                bold: True
+                color: 0.2, 0.2, 0.2, 1
+
+            Label:
+                text: "Blue: Underweight | Green: Normal | Orange: Overweight | Red: Obese"
+                font_size: "13sp"
+                color: 0.25, 0.25, 0.25, 1
+
+        Widget:
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(10)
+
+            Button:
+                text: "New"
+                on_release: app.go_to_new_entry()
+
+            Button:
+                text: "History"
+                on_release: app.root.current = "history"
+
+            Button:
+                text: "Graph"
+                on_release: app.root.current = "graph"
+
+
+<HistoryScreen>:
+    name: "history"
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(14)
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "BMI History"
+            size_hint_y: None
+            height: dp(44)
+            font_size: "24sp"
+            bold: True
+            color: 0.1, 0.18, 0.34, 1
+
+        ScrollView:
+            bar_width: dp(8)
+            do_scroll_x: False
+
+            GridLayout:
+                id: history_list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(8)
+                padding: dp(8)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(10)
+
+            Button:
+                text: "Input"
+                on_release: app.root.current = "input"
+
+            Button:
+                text: "Graph"
+                on_release: app.root.current = "graph"
+
+
+<GraphScreen>:
+    name: "graph"
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(10)
+        padding: dp(14)
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.96, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "BMI Trend Graph"
+            size_hint_y: None
+            height: dp(44)
+            font_size: "24sp"
+            bold: True
+            color: 0.1, 0.18, 0.34, 1
+
+        Label:
+            id: graph_status_label
+            text: ""
+            size_hint_y: None
+            height: dp(28)
+            color: 0.25, 0.25, 0.25, 1
+
+        Image:
+            id: trend_image
+            allow_stretch: True
+            keep_ratio: True
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(10)
+
+            Button:
+                text: "Input"
+                on_release: app.root.current = "input"
+
+            Button:
+                text: "History"
+                on_release: app.root.current = "history"
+
+ScreenManager:
+    InputScreen:
+    ResultScreen:
+    HistoryScreen:
+    GraphScreen:

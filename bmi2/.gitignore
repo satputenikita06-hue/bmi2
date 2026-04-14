@@ -1,0 +1,9 @@
+.venv/
+.venv-wsl/
+__pycache__/
+*.pyc
+.buildozer/
+bin/
+*.log
+matplotlib_smoke.png
+bmi_trend.png
